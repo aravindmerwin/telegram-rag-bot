@@ -1,0 +1,17 @@
+version: "3.9"
+
+services:
+  rag-bot:
+    build: .
+    container_name: telegram-rag-bot
+    restart: unless-stopped
+    environment:
+      - TELEGRAM_BOT_TOKEN=${TELEGRAM_BOT_TOKEN}
+    volumes:
+      - ./knowledge_base:/app/knowledge_base   # Mount knowledge base docs
+      - rag_cache:/app                          # Persist SQLite cache
+    stdin_open: true
+    tty: true
+
+volumes:
+  rag_cache:
